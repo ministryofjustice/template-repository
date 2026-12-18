@@ -1,0 +1,101 @@
+lockfile_version: '4'
+apm_version: 0.42.0
+manifest_targets:
+- copilot
+dependencies:
+- repo_url: ministryofjustice/ai-toolkit
+  name: universal
+  host: github.com
+  resolved_commit: 2b68169712b5694ab083e8d81f387af8fa1da8f6
+  resolved_ref: main
+  version: 1.2.0
+  virtual_path: toolkits/universal
+  is_virtual: true
+  package_type: apm_package
+  deployed_files:
+  - .github/instructions/commit.instructions.md
+  - .github/instructions/language.instructions.md
+  - .github/instructions/markdown.instructions.md
+  - .github/instructions/ministryofjustice.instructions.md
+  - .github/instructions/pull-request.instructions.md
+  deployed_file_hashes:
+    .github/instructions/commit.instructions.md: sha256:dd70841d42937bb61d3cb6b2eb4d4422c2095f15b0ea67513719d86a1750404d
+    .github/instructions/language.instructions.md: sha256:992cff219727761885d98fb2b624c8d3c6674779cf689dee4ba9fd69c1187d76
+    .github/instructions/markdown.instructions.md: sha256:d5057e0e1ae513ab1b697d80ab108bb9a5e37b4ff6d09799533f1174d36039dc
+    .github/instructions/ministryofjustice.instructions.md: sha256:e5f98f5dae901db79b6a869826fb40fcc051fe1ddd057e5fd4dc8d7822e1e652
+    .github/instructions/pull-request.instructions.md: sha256:8d63cbc3ef8026a960dd0c68bcd66a3ea2c6aa8e3438c4fd429e51d70df65e18
+  content_hash: sha256:321923844c347bffbfd2ad5869f70a8e4ec8c3df81de723d8ca685aec033c72a
+  package_targets:
+  - copilot
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:b16e3474cad3f39d1749519d121848b95650feb3f38f310da248218c8eacbac6
+deployments:
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/commit.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ministryofjustice/ai-toolkit/toolkits/universal
+  active_owner: ministryofjustice/ai-toolkit/toolkits/universal
+  content_hash: sha256:dd70841d42937bb61d3cb6b2eb4d4422c2095f15b0ea67513719d86a1750404d
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/language.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ministryofjustice/ai-toolkit/toolkits/universal
+  active_owner: ministryofjustice/ai-toolkit/toolkits/universal
+  content_hash: sha256:992cff219727761885d98fb2b624c8d3c6674779cf689dee4ba9fd69c1187d76
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/markdown.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ministryofjustice/ai-toolkit/toolkits/universal
+  active_owner: ministryofjustice/ai-toolkit/toolkits/universal
+  content_hash: sha256:d5057e0e1ae513ab1b697d80ab108bb9a5e37b4ff6d09799533f1174d36039dc
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/ministryofjustice.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ministryofjustice/ai-toolkit/toolkits/universal
+  active_owner: ministryofjustice/ai-toolkit/toolkits/universal
+  content_hash: sha256:e5f98f5dae901db79b6a869826fb40fcc051fe1ddd057e5fd4dc8d7822e1e652
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/pull-request.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ministryofjustice/ai-toolkit/toolkits/universal
+  active_owner: ministryofjustice/ai-toolkit/toolkits/universal
+  content_hash: sha256:8d63cbc3ef8026a960dd0c68bcd66a3ea2c6aa8e3438c4fd429e51d70df65e18
+- kind: uri
+  target: mcp
+  value: github
+  runtime: copilot
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7b760b8dd3e9eae1fd28fb452aa9b1adb326ce4a55ed4e192d3beb31d56528bd
+mcp_servers:
+- github
+mcp_configs:
+  github:
+    name: github
+    transport: http
+    registry: false
+    url: https://api.githubcopilot.com/mcp/
+mcp_target_servers:
+  copilot:
+  - github
+mcp_config_provenance:
+  github: universal

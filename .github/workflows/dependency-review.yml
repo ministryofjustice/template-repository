@@ -11,15 +11,7 @@ permissions: {}
 jobs:
   dependency-review:
     name: Dependency Review
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        id: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Dependency Review
-        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
-        with:
-          fail-on-severity: critical
+      pull-requests: write
+    uses: ministryofjustice/actions/.github/workflows/dependency-review.yml@ce7127a8757cf811acd000c1942f3ce5ea144b6c # v1.3.1

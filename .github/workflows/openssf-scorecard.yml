@@ -1,0 +1,24 @@
+---
+name: OpenSSF Scorecard
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "30 6 * * 1"
+
+permissions: {}
+
+jobs:
+  openssf-scorecard:
+    name: OpenSSF Scorecard
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      id-token: write
+      issues: read
+      pull-requests: read
+      security-events: write
+    uses: ministryofjustice/actions/.github/workflows/openssf-scorecard.yml@ce7127a8757cf811acd000c1942f3ce5ea144b6c # v1.3.1

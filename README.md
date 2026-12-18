@@ -2,69 +2,53 @@
 
 [![Ministry of Justice Repository Compliance Badge](https://github-community.service.justice.gov.uk/repository-standards/api/template-repository/badge)](https://github-community.service.justice.gov.uk/repository-standards/template-repository)
 
-This template repository equips you with the default initial files required for a Ministry of Justice GitHub repository.
+[![Open in Dev Container](https://raw.githubusercontent.com/ministryofjustice/.devcontainer/refs/heads/main/contrib/badge.svg)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/ministryofjustice/template-repository)
 
-## Included Files
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ministryofjustice/template-repository)
 
-The repository comes with the following preset files:
+Use this repository as a starting point for a Ministry of Justice GitHub repository.
 
-- LICENSE
-- .gitignore
-- CODEOWNERS
-- dependabot.yml
-- GitHub Actions example files
-- Ministry of Justice Compliance Badge (public repositories only)
+## Start using the template
 
-## Setup Instructions
+1. Create your repository from this template.
+1. Add a clear repository description and replace this README with documentation for your project.
+1. Replace every `template-repository` occurrence in [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json), [`apm.yml`](apm.yml), and this README with your repository name.
+1. Grant repository access to GitHub teams rather than individual users. Give at least one team Admin permissions and link it to the appropriate parent team where possible.
+1. Update [`.github/CODEOWNERS`](.github/CODEOWNERS) for the teams or users responsible for reviewing changes.
+1. Review [`.github/dependabot.yml`](.github/dependabot.yml) and remove or add package ecosystems as needed.
+1. Apply the [MOJ GitHub Repository Standards](https://github-community.service.justice.gov.uk/repository-standards/guidance).
 
-Once you've created your repository using this template, ensure the following steps:
+## Development
 
-### Update README
+Using a development container or GitHub Codespaces is optional but recommended. The supported development container provides GitHub CLI, the Agent Package Manager (APM), Astral tools such as `uv` and `uvx`, pre-commit, and the recommended VS Code extensions.
 
-Edit this README.md file to document your project accurately. Take the time to create a clear, engaging, and informative README.md file. Include information like what your project does, how to install and run it, how to contribute, and any other pertinent details.
+For more information, see the [MOJ development container documentation](https://github.com/ministryofjustice/.devcontainer).
 
-### Update repository description
+When a development container or GitHub Codespace is created:
 
-After you've created your repository, GitHub provides a brief description field that appears on the top of your repository's main page. This is a summary that gives visitors quick insight into the project. Using this field to provide a succinct overview of your repository is highly recommended.
+- `apm install --frozen` installs the pinned agent instructions and tools.
+- `uvx pre-commit install` installs the repository's pre-commit hooks.
 
-This description and your README.md will be one of the first things people see when they visit your repository. It's a good place to make a strong, concise first impression. Remember, this is often visible in search results on GitHub and search engines, so it's also an opportunity to help people discover your project.
+Before committing, run:
 
-### Grant Team Permissions
-
-Assign permissions to the appropriate Ministry of Justice teams. Ensure at least one team is granted Admin permissions. Whenever possible, assign permissions to teams rather than individual users.
-
-Prefer to user GitHub Teams over individual access to repositories. Where appropriate, ensure GitHub Teams used are related to a Parent Team associated with a Business Unit to help ensure ownership can be easily identified.
-
-### Read about the GitHub repository standards
-
-Familiarise yourself with the Ministry of Justice GitHub Repository Standards. These standards ensure consistency, maintainability, and best practices across all our repositories.
-
-You can find the standards [here](https://github-community.service.justice.gov.uk/repository-standards/guidance).
-
-Please read and understand these standards thoroughly and enable them when you feel comfortable.
-
-### Modify the GitHub Standards Badge
-
-Once you've ensured that all the [GitHub Repository Standards](https://github-community.service.justice.gov.uk/repository-standards/guidance) have been applied to your repository, it's time to update the Ministry of Justice (MoJ) Compliance Badge located in the README file.
-
-The badge demonstrates that your repository is compliant with MoJ's standards.
-
-To update the badge, replace the `template-repository` in the badge URL with your repository's name. The badge URL should look like this:
-
-```markdown
-[![Ministry of Justice Repository Compliance Badge](https://github-community.service.justice.gov.uk/repository-standards/api/${your-repository-name}/badge)](https://github-community.service.justice.gov.uk/repository-standards/${your-reposistory-name})
+```shell
+uvx pre-commit run --all-files
 ```
 
-**Please note** the badge will not function correctly if your repository is internal or private. In this case, you may remove the badge from your README.
+If you do not use the development container or GitHub Codespaces, manage pre-commit, APM and GitHub CLI separately. Their installation and maintenance in other environments are outside the scope of this repository.
 
-### Update CODEOWNERS
+## Included tooling and standards
 
-(Optional) Modify the CODEOWNERS file to specify the teams or users authorized to approve pull requests.
+- APM configuration through [`apm.yml`](apm.yml) and [`apm.lock.yaml`](apm.lock.yaml).
+- Development container configuration in [`.devcontainer/`](.devcontainer/).
+- Dependabot coverage for APM, development containers, GitHub Actions and pre-commit dependencies.
+- GitHub Actions locked to verified commits in [`.github/workflows/actions.lock`](.github/workflows/actions.lock).
+- Gitleaks, YAML and JSON validation, whitespace checks and lockfile maintenance through pre-commit.
 
-### Configure Dependabot
+The shipped workflows use reusable workflows from [`ministryofjustice/actions`](https://github.com/ministryofjustice/actions):
 
-Adapt the dependabot.yml file to match your project's [dependency manager](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#package-ecosystem) and to enable [automated pull requests for package updates](https://docs.github.com/en/code-security/supply-chain-security).
+- CodeQL and Zizmor check pull requests and pushes to the default branch.
+- Dependency review and GitHub Actions lockfile verification check pull requests.
+- OpenSSF Scorecard runs after changes to the default branch and on a weekly schedule, every Monday at 06:30 UTC.
 
-### Dependency Review
-
-If your repository is private with no GitHub Advanced Security license, remove the `.github/workflows/dependency-review.yml` file.
+An optional [Super-Linter workflow](https://github.com/ministryofjustice/actions/tree/main/docs/workflows/super-linter) is available for repositories that need additional linting.

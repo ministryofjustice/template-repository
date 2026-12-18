@@ -1,0 +1,8 @@
+---
+version: 1.0.0
+name: template-repository
+targets:
+  - copilot
+dependencies:
+  apm:
+    - ministryofjustice/ai-toolkit/toolkits/universal#main
