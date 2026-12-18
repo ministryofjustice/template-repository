@@ -1,0 +1,21 @@
+---
+name: Zizmor
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  zizmor:
+    name: Zizmor
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: ministryofjustice/actions/.github/workflows/zizmor.yml@ce7127a8757cf811acd000c1942f3ce5ea144b6c # v1.3.1
