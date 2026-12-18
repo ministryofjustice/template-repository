@@ -22,6 +22,8 @@ Use this repository as a starting point for a Ministry of Justice GitHub reposit
 
 Using a development container or GitHub Codespaces is optional but recommended. The supported development container provides GitHub CLI, the Agent Package Manager (APM), Astral tools such as `uv` and `uvx`, pre-commit, and the recommended VS Code extensions.
 
+For more information, see the [MOJ development container documentation](https://github.com/ministryofjustice/.devcontainer).
+
 When a development container or GitHub Codespace is created:
 
 - `apm install --frozen` installs the pinned agent instructions and tools.
